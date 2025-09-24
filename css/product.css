@@ -1,0 +1,161 @@
+/* =======================
+   GRID Y CARDS
+   ======================= */
+.producto-card {
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    height: 100%; /* fuerza la misma altura */
+    display: flex;
+    flex-direction: column;
+}
+
+.card-img-container {
+    overflow: hidden;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.card-img-top {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+/* =======================
+   HOVER ANIMACIÓN
+   ======================= */
+.producto-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35),
+                0 0 20px rgba(255, 255, 255, 0.2); /* brillo */
+}
+
+.producto-card:hover .card-img-top {
+    transform: scale(1.05);
+}
+
+/* =======================
+   TEXTO
+   ======================= */
+.card-body h5 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+
+.card-body p {
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+}
+
+/* BOTÓN AGREGAR */
+.btn-add-cart {
+    background-color: #f9a826;
+    color: #fff;
+    font-weight: 600;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+}
+
+.btn-add-cart:hover {
+    background-color: #ffb74d;
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* =======================
+   ANIMACIÓN AL CARGAR PRODUCTOS
+   ======================= */
+.producto-item {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.5s forwards;
+    animation-delay: 0.1s; /* se puede variar por producto */
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =======================
+   FILTROS
+   ======================= */
+.filtros {
+    gap: 0.5rem;
+}
+
+.filtro-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0.3rem;
+    padding: 0.6rem 1.2rem;
+    border-radius: 25px;
+    border: none;
+    background: rgba(210, 180, 140, 0.9);
+    color: #3b2a1a;
+    font-weight: 600;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+    transition: all 0.3s ease;
+}
+
+.filtro-btn i {
+    font-size: 1.2rem;
+}
+
+/* Hover */
+.filtro-btn:hover {
+    background: #6f4e37;
+    color: #fff3e6;
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.35);
+}
+
+/* Active */
+.filtro-btn.active {
+    background: #4a2e17;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+}
+
+/* =======================
+   RESPONSIVE
+   ======================= */
+@media (min-width: 768px) {
+    .filtros {
+        flex-direction: row;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 767px) {
+    .filtros {
+        position: fixed;
+        top: 120px;
+        right: 10px;
+        flex-direction: column;
+        align-items: flex-end;
+        z-index: 2000;
+    }
+
+    .filtro-btn {
+        border-radius: 50%;
+        padding: 0.8rem;
+        width: 45px;
+        height: 45px;
+        justify-content: center;
+    }
+
+    .filtro-btn .texto-btn {
+        display: none;
+    }
+
+    .filtro-btn i {
+        font-size: 1.4rem;
+    }
+}
